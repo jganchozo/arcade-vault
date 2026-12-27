@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project state
 
-`arcade-vault` is a freshly scaffolded `create-next-app` project (Next.js 16.4.3, React 19.3, TypeScript, Tailwind CSS v4). Only the default starter page exists in `app/`; `references/` is currently empty. There is no test framework configured and the directory is not yet a git repository.
+`arcade-vault` is a retro arcade game portal (Next.js 16.4.6, React 19.3, TypeScript, Tailwind CSS v4). SPEC 01–04 in `specs/` are implemented. Routes: `/`, `/games`, `/games/[id]`, `/games/[id]/play`, `/hall-of-fame` and `/sign-in`. There is no backend: games live in `lib/games.ts`, and the session and scores are mocked in `localStorage` (`lib/mock-session.ts`). All UI text, ids and URLs are in English. `references/templates/` is the original design reference; don't edit it. There is no test framework.
 
 ## Commands
 
@@ -29,7 +29,7 @@ This Next.js version postdates most training data. The bundled docs at `node_mod
 
 ## Styling
 
-Tailwind v4 is wired through a Turbopack loader rule for `*.css` in `next.config.ts` (`@tailwindcss/turbopack`), not a PostCSS config. Theme tokens are defined in `app/globals.css` via `@import "tailwindcss"` and an `@theme inline` block mapping CSS variables (`--background`, `--foreground`, Geist font variables from `next/font` in `app/layout.tsx`); dark mode follows `prefers-color-scheme`. There is no `tailwind.config.js`.
+Tailwind v4 is wired through a Turbopack loader rule for `*.css` in `next.config.ts` (`@tailwindcss/turbopack`), not a PostCSS config. `app/globals.css` imports only Tailwind's `theme.css` and `utilities.css`; Preflight is left out on purpose because the design relies on browser defaults. Theme tokens are CSS variables on `:root` (`--bg`, `--ink`, `--cyan`, `--magenta`, …), exposed to Tailwind through an `@theme inline` block (`bg-cyan`, `text-ink-dim`, `font-pixel`, …). Fonts are Press Start 2P, JetBrains Mono and Courier Prime, loaded with `next/font` in `app/layout.tsx`. The theme is always dark. There is no `tailwind.config.js`.
 
 ## Paths
 
